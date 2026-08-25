@@ -1,11 +1,14 @@
 from fastapi import FastAPI
-from app.ollama_client import generar_respuesta
+
+from app.routers.chat import router as chat_router
 
 app = FastAPI(
     title="Agente IA IM",
     description="API agente de inteligencia artificial de IM",
     version="0.1.0"
 )
+
+app.include_router(chat_router)
 
 @app.get("/")
 def root():
@@ -15,11 +18,3 @@ def root():
     }
 
 
-@app.get("/chat")
-async def chat(prompt: str):
-    response = await generar_respuesta(prompt)
-
-    return{
-        "prompt" : prompt,
-        "response": response
-    }

@@ -1,7 +1,19 @@
-import httpx
+import os
 
-OLLAMA_URL = "http://127.0.0.1:11434"
-MODEL = "llama3.2:3b"
+import httpx
+from dotenv import load_dotenv
+
+load_dotenv()
+
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://127.0.0.1:11434"
+)
+MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "llama3.2.:3b"
+)
+
 
 async def generar_respuesta(prompt: str)-> str:
     timeout = httpx.Timeout(120.0)
