@@ -11,7 +11,7 @@ OLLAMA_URL = os.getenv(
 )
 MODEL = os.getenv(
     "OLLAMA_MODEL",
-    "llama3.2.:3b"
+    "Qwen3:latest"
 )
 
 
